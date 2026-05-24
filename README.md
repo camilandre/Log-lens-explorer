@@ -23,7 +23,7 @@ To ensure frontend development moves at maximum velocity without backend blocker
 Rendering thousands of DOM nodes for log lines is a performance anti-pattern. This project uses **Virtual Scrolling** (via TanStack Virtual) to only render the ~40 log lines currently visible in the user's viewport, ensuring 60fps scrolling regardless of the dataset size.
 
 ### 3. Tech Stack
-* **Framework:** React 18 + TypeScript
+* **Framework:** React 19 + TypeScript
 * **State Management:** Zustand (for lightweight, unopinionated global state)
 * **Styling:** Tailwind CSS + custom dark mode palette
 * **Data Visualization:** Recharts (for the Home analytics dashboard)
