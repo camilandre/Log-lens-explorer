@@ -1,4 +1,4 @@
-import { LogEntry, LogLevel, ILogService } from '../../types';
+import type { ILogService,LogLevel,LogEntry } from "../../types";
 
 export class MockLogAdapter implements ILogService {
   private intervalId: ReturnType<typeof setInterval> | null = null;
