@@ -1,0 +1,55 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Base */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+
+  /* Sidebar Item */
+  --sidebar-item-hover: rgba(15, 23, 42, 0.06);
+
+  /* Active */
+  --sidebar-item-active: linear-gradient(
+    185deg,
+    rgba(99, 102, 241, 0.18),
+    rgba(175, 176, 220, 0.174)
+  );
+  --sidebar-item-active-border: rgba(255, 255, 255, 0.18);
+
+  /* Border */
+  --border: rgba(15, 23, 42, 0.08);
+
+  /* Muted */
+  --muted-foreground: #64748b;
+}
+
+.dark {
+  /* Base */
+  --background: #020817;
+  --foreground: #f8fafc;
+
+  /* Sidebar */
+  --sidebar: #07091d;
+  --sidebar-foreground: #f8fafc;
+
+  /* Sidebar Item */
+  --sidebar-item-hover: rgba(255, 255, 255, 0.05);
+
+  /* Active */
+  --sidebar-item-active: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.059) 0%,
+    rgba(32, 0, 95, 0.685) 100%
+  );
+  --sidebar-item-active-border: rgba(211, 215, 251, 0.217);
+
+  /* Border */
+  --border: rgba(255, 255, 255, 0.028);
+
+  /* Muted */
+  --muted-foreground: #94a3b8;
+}
