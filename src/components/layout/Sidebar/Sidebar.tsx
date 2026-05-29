@@ -1,113 +1,45 @@
-import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Search, LogOut } from "lucide-react";
-
-const sections = [
-  {
-    title: "MAIN",
-    items: [
-      {
-        name: "Home",
-        icon: LayoutDashboard,
-        path: "/dashboard",
-      },
-      {
-        name: "Logs",
-        icon: Search,
-        path: "/dashboard/explorer",
-      },
-    ],
-  },
-  {
-    title: "SUPPORT",
-    items: [
-      {
-        name: "Sign out",
-        icon: LogOut,
-        path: "/login",
-      },
-    ],
-  },
-];
+import { ChevronLeft } from "lucide-react";
+import { useState } from "react";
+import { SidebarItem } from "./SidebarItem";
+import { cn, sections } from "../../../utils/utils";
 
 export const Sidebar = () => {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
   return (
     <aside
-      className="
-        w-sidebar
-        min-h-screen
-        bg-sidebar
-        text-sidebar-foreground
-        border-r
-        border-border
-        flex
-        flex-col
-        px-4
-        py-6
-      "
+      className={cn(
+        "min-h-screen bg-sidebar text-sidebar-foreground border-r border-border flex flex-col px-4 py-6 transition-all duration-300",
+        isCollapsed ? "w-sidebar-collapsed" : "w-sidebar",
+      )}
     >
-      <div className="flex items-end justify-end mb-8 px-2">
-        <button
-          className="
-            text-muted-foreground
-            transition-colors
-            hover:text-sidebar-foreground
-          "
-        >
-          ❮❮
-        </button>
-      </div>
+      <button
+        onClick={() => setIsCollapsed(!isCollapsed)}
+        className="self-end mb-8 p-2 hover:bg-sidebar-item-hover rounded-md transition-transform"
+      >
+        <ChevronLeft
+          className={cn("transition-transform", isCollapsed && "rotate-180")}
+        />
+      </button>
 
-      <div className="flex flex-col gap-8 flex-1 justify-between">
+      <nav className="flex flex-col gap-8 flex-1">
         {sections.map((section) => (
           <div key={section.title} className="space-y-2">
-            {section.items.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <NavLink
-                  key={item.name}
-                  to={item.path}
-                  end
-                  className={({ isActive }) =>
-                    `
-                      flex
-                      items-center
-                      gap-3
-                      rounded-sm
-                      border
-                      px-4
-                      py-3
-                      transition-all
-                      duration-200
-                     
-
-                      ${
-                        isActive
-                          ? `
-                            border-sidebar-item-active-border
-                            bg-(image:--sidebar-item-active)
-                            text-sidebar-foreground
-                            shadow-soft
-                          `
-                          : `
-                            border-transparent
-                            text-muted-foreground
-                            hover:bg-sidebar-item-hover
-                            hover:text-sidebar-foreground
-                          `
-                      }
-                    `
-                  }
-                >
-                  <Icon size={20} />
-
-                  <span className="text-sm font-medium">{item.name}</span>
-                </NavLink>
-              );
-            })}
+            {!isCollapsed && (
+              <h4 className="px-2 text-xs text-muted-foreground font-semibold">
+                {section.title}
+              </h4>
+            )}
+            {section.items.map((item) => (
+              <SidebarItem
+                key={item.name}
+                item={item}
+                isCollapsed={isCollapsed}
+              />
+            ))}
           </div>
         ))}
-      </div>
+      </nav>
     </aside>
   );
-}
+};
